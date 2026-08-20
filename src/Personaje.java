@@ -3,6 +3,13 @@ public class Personaje {
     String apellido;
     private int vida;
     boolean esta_vivo = true;
+    private int edad;
+
+    switch (){
+
+    }
+
+
 
 
     public void setearVida(int vida){
@@ -14,7 +21,29 @@ public class Personaje {
 
     }
 
-    public int verVida(){
+    public void setear_edad(int edad){
+
+        if (edad < 0){
+            System.out.println("la edad no puede ser negativa, haci que le asignamos a tu personaje la edad de 18  ");
+            this.edad = 18 ;
+        }
+
+        else{
+
+            this.edad = edad;
+        }
+
+
+
+    }
+
+    public int veredad(){
+        return edad ;
+    }
+
+
+
+   public int verVida(){
         return this.vida;
     }
 }

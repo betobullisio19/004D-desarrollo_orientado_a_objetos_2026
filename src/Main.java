@@ -68,9 +68,12 @@ public class Main {
                 personaje_jugador.apellido = scanner.nextLine();
                 
                 System.out.println("¿indique la vida del heroe?");
-                //ya no se hace haci es inseguro
-                //personaje_jugador.vida = Integer.parseInt(scanner.nextLine());
+                
                 personaje_jugador.setearVida( Integer.parseInt(scanner.nextLine()) );
+                
+                System.out.println("asignarle la vida al personaje");
+                personaje_jugador.setear_edad(Integer.parseInt(scanner.nextLine()));
+               
                 break;
 
              case "2":
@@ -79,6 +82,7 @@ public class Main {
              System.out.println("nombre: "+ personaje_jugador.nombre);
              System.out.println("apellido: "+ personaje_jugador.apellido);
              System.out.println("vida: "+ personaje_jugador.verVida());
+             System.out.println("la edad del personaje es: " + personaje_jugador.veredad());
 
 
                 break;
