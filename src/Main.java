@@ -4,6 +4,8 @@ import java.util.Scanner;
 
 public class Main {
 
+
+
   public static void main(String[] args) {
 
     mostrarMenu();
@@ -12,105 +14,177 @@ public class Main {
 
   }
 
-  static void mostrarMenu(){
+
+
+  static void mostrarMenu() {
+
+    String opcion_menu;
+
+    boolean mantener_menu = true;
 
 
 
-        String opcion_elegida;
-
-        Scanner scanner = new Scanner(System.in);
-
-        boolean iniciar_menu = true;
-
-        System.out.println("**BIENVENIDOS AL MUNDO DE WESTEROS");
-
-        Personaje personaje_jugador = new Personaje();
-
-
-        while (iniciar_menu) {
-
-        
-
-        System.out.println("1.- Crear personaje");
-
-        System.out.println("2.- Ver personaje");
-
-        System.out.println("3.- Salir");
+    Personaje personaje_jugador = new Personaje();
 
 
 
-        System.out.print("Por favor ingrese una opción: ");
+    Scanner scanner = new Scanner(System.in);
 
 
 
-        opcion_elegida = scanner.nextLine();
+    while (mantener_menu) {
+
+      System.out.println("Elija su opción");
+
+      System.out.println("1.- Crear personaje");
+
+      System.out.println("2.- Ver personaje");
+
+      System.out.println("3.- Cerrar");
+
+      opcion_menu = scanner.nextLine();
 
 
 
-        System.out.print("La opcion escogida por el usuario es: " + opcion_elegida);
+      switch (opcion_menu) {
+
+        case "1":
+
+          crearPersonaje(scanner, personaje_jugador);
 
 
 
-    //Este sirve para hacer acciones en funcion de un valor o sus posibles valores
+          break;
 
-        switch (opcion_elegida) {
+        case "2":
 
-            case "1":
+          verDatosDelPersonaje(scanner, personaje_jugador);
 
-                System.out.println("CREACIÓN DE PERSONAJE");
-                
+          break;
 
-                System.out.println("¿como llamaras a tu heroe?");
-                personaje_jugador.nombre = scanner.nextLine();
-                System.out.println("el nombre del personaje es: "+ personaje_jugador.nombre);
-                
-                System.out.println("¿como se apellida tu heroe?");
-                personaje_jugador.apellido = scanner.nextLine();
-                
-                System.out.println("¿indique la vida del heroe?");
-                
-                personaje_jugador.setearVida( Integer.parseInt(scanner.nextLine()) );
-                
-                System.out.println("asignarle la vida al personaje");
-                personaje_jugador.setear_edad(Integer.parseInt(scanner.nextLine()));
-               
-                break;
+        case "3":
 
-             case "2":
+          System.out.println("Cosas de opcion 3");
 
-             System.out.println("VER PERSONAJE");
-             System.out.println("nombre: "+ personaje_jugador.nombre);
-             System.out.println("apellido: "+ personaje_jugador.apellido);
-             System.out.println("vida: "+ personaje_jugador.verVida());
-             System.out.println("la edad del personaje es: " + personaje_jugador.veredad());
+          mantener_menu = false;
+
+          break;
 
 
-                break;
 
-            case "3":
+        default:
 
-             System.out.println("GRACIAS POR JUGAR");
+          System.out.println("Por favor ingrese una opción valida");
 
-            iniciar_menu = false;
+          break;
 
-            break;
-
-     
-
-      default:
-
-        System.out.println("POR FAVOR INGRESE UNA DE LAS OPCIONES PERMITIDAS");
-
-        break;
-
-    }
+      }
 
     }
 
   }
 
+//hacer que e metodo crear personaje me permita selecconar el tipo de personaje que quiera escoger(hacker,programador,gamedev, + uno propio) no s olvde de agregar los atributos
+
+  static void crearPersonaje(Scanner scanner, Personaje personaje_jugador) {
+
+    String opcion_clase;
 
 
+    System.out.println("Elige tu clase de personaje ");
+    System.out.println("1. hacker");
+    System.out.println("2. programador");
+    System.out.println("3. gamedev");
+    System.out.println("4. cyberseguridad");
+
+    opcion_clase = scanner.nextLine();
+
+    switch (opcion_clase) {
+      case "1":
+        System.out.println("seleccionaste el tipo hacker");
+        
+        break;
+      
+      case "2":
+        System.out.println("seleccionaste el tipo programador");
+
+        break;
+
+      case "3":
+        System.out.println("seleccionaste el tipo gamedev");
+
+        break;
+
+      case "4":
+        System.out.println("seleccionaste el tipo cybersegurida");
+
+        break;
+    
+      default:
+        break;
+    }
+
+
+    System.out.println("Creación del Personaje");
+
+    System.out.println("¿Cómo llamaras al personaje?");
+
+    String nombre_sin_validar = scanner.nextLine();
+
+    boolean bandera_ciclo_validar_nombre = true;
+
+    while (bandera_ciclo_validar_nombre) {
+
+      if (nombre_sin_validar.length() < 1) {
+
+        System.out.println("Ingrese un nombre valido");
+
+        nombre_sin_validar = scanner.nextLine();
+
+      } else {
+
+        bandera_ciclo_validar_nombre = false;
+
+      }
+
+    }
+
+    personaje_jugador.validarNombre(nombre_sin_validar);
+
+    System.out.println("¿Cómo llamaras al apellido del personaje?");
+
+    personaje_jugador.apellido = scanner.nextLine();
+
+    System.out.println("Asigna la vida del personaje");
+
+
+    personaje_jugador.setVida(Integer.parseInt(scanner.nextLine()));
+
+  }
+
+  static void verDatosDelPersonaje(Scanner scanner, Personaje personaje_jugador) {
+
+    System.out.println("Datos del personaje creado");
+
+    System.out.println("Nombre personaje: " + personaje_jugador.mostrarNombre());
+
+    System.out.println("Apellido personaje: " + personaje_jugador.apellido);
+
+
+
+    // OJITO CON ESTO, ESTO ES LA LUZ!
+
+    // REFLEXIONA, POR QUÉ ES MEJOR ESTO?
+
+    // ENCAPSULANDO
+
+    System.out.println("Vida personaje: " + personaje_jugador.getVida());
+
+    System.out.println("¿Se encuentra vivo?: " + personaje_jugador.esta_vivo);
+
+  }
 
 
 }
+
+
