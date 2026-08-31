@@ -40,7 +40,9 @@ public class Main {
 
       System.out.println("2.- Ver personaje");
 
-      System.out.println("3.- Cerrar");
+      System.out.println("3.- testear");
+ 
+      System.out.println("4.- Cerrar");
 
       opcion_menu = scanner.nextLine();
 
@@ -63,8 +65,14 @@ public class Main {
           break;
 
         case "3":
+          testear();
+          System.out.println("chambeando");
 
-          System.out.println("Cosas de opcion 3");
+          break;
+
+        case "4":
+
+          System.out.println("Cosas de opcion 4");
 
           mantener_menu = false;
 
@@ -83,6 +91,25 @@ public class Main {
     }
 
   }
+
+  static void testear(){
+  System.out.println("este es el hacker");
+  Personaje hacker = new Hacker();
+  hacker.trabajar();
+
+  System.out.println("este es el gameved");
+  Personaje gamedev = new Gamedev();
+  gamedev.trabajar();
+
+  System.out.println("este es el programador");
+  Personaje programador = new Programador();
+  programador.trabajar();
+
+  System.out.println("este es el que trabaja en cyberseguridad");
+  Personaje cybersegurida = new Cyberseguridad();
+  cybersegurida.trabajar();
+
+}
 
 //hacer que e metodo crear personaje me permita selecconar el tipo de personaje que quiera escoger(hacker,programador,gamedev, + uno propio) no s olvde de agregar los atributos
 

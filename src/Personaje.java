@@ -1,9 +1,3 @@
-
-
-
-
-
-
 public class Personaje {
 
   private String nombre;
@@ -13,10 +7,6 @@ public class Personaje {
   private int vida;
 
   boolean esta_vivo = true;
-
-
-
-
 
 
 
@@ -118,5 +108,9 @@ public class Personaje {
         
         
     }
+  }
+  
+  public void trabajar(){
+    System.out.println("chambeando");
   }
 }
